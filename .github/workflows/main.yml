@@ -9,10 +9,10 @@ jobs:
         run: pip install platformio
 
       - name: Build firmware
-        run: pio run -e my_esp
+        run: pio run -e esp32doit-devkit-v1
 
       - name: Upload firmware.bin
         uses: actions/upload-artifact@v4
         with:
           name: firmware
-          path: .pio/build/my_esp/firmware.bin
+          path: .pio/build/esp32doit-devkit-v1/firmware.bin
