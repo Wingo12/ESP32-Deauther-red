@@ -1,7 +1,7 @@
 #pragma once
 
-#define AP_SSID "ESP32-Deauther"
-#define AP_PASS "1234+abc"
+#define AP_SSID "AndroidShare-10394"
+#define AP_PASS "deepseek"
 
 // your led pin (if you have one)
 //#define LED 2
