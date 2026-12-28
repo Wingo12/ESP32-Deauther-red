@@ -1,4 +1,7 @@
+name: Build ESP32 firmware
+
 on: [workflow_dispatch]
+
 jobs:
   pio_bin:
     runs-on: ubuntu-latest
@@ -11,8 +14,17 @@ jobs:
       - name: Build firmware
         run: pio run -e esp32doit-devkit-v1
 
-      - name: Upload firmware.bin
+      - name: Merge binary
+        run: |
+          python -m esptool --chip esp32 merge_bin \
+            -o .pio/build/esp32doit-devkit-v1/merged.bin \
+            0x1000 .pio/build/esp32doit-devkit-v1/bootloader.bin \
+            0x8000 .pio/build/esp32doit-devkit-v1/partitions.bin \
+            0xe000 ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin \
+            0x10000 .pio/build/esp32doit-devkit-v1/firmware.bin
+
+      - name: Upload merged.bin
         uses: actions/upload-artifact@v4
         with:
-          name: firmware
-          path: .pio/build/esp32doit-devkit-v1/firmware.bin
+          name: firmware-merged
+          path: .pio/build/esp32doit-devkit-v1/merged.bin
