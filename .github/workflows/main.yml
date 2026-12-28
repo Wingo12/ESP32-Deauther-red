@@ -3,5 +3,16 @@ jobs:
   pio_bin:
     runs-on: ubuntu-latest
     steps:
-      - run: pip install platformio && pio run -e my_esp
-        
+      - uses: actions/checkout@v4
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build firmware
+        run: pio run -e my_esp
+
+      - name: Upload firmware.bin
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: .pio/build/my_esp/firmware.bin
