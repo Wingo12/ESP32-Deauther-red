@@ -1,0 +1,7 @@
+on: [workflow_dispatch]
+jobs:
+  pio_bin:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install platformio && pio run -e my_esp
+        
